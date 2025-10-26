@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}All Categories | IBLOGS{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="fw-bold text-center mb-4 text-dark">Explore All Categories</h2>
+
+  <!-- Search Bar -->
+  <form method="get" class="d-flex justify-content-center mb-4" role="search">
+    <input 
+      type="text" 
+      name="q" 
+      class="form-control w-50 shadow-sm" 
+      placeholder="Search categories..." 
+      value="{{ query|default:'' }}"
+      style="border-radius: 25px; padding: 10px 15px;"
+    >
+    <button class="btn btn-primary ms-2 px-4 rounded-pill" type="submit">
+      Search
+    </button>
+  </form>
+
+  {% if cats %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for cat in cats %}
+        <div class="col">
+          <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div style="height: 200px; overflow: hidden;">
+              <img src="/media/{{ cat.image }}" class="card-img-top" alt="{{ cat.title }}" style="object-fit: cover; width: 100%; height: 100%;">
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title fw-semibold">{{ cat.title }}</h5>
+              <p class="card-text text-muted small">{{ cat.description|truncatewords:15 }}</p>
+              <a href="/category/{{ cat.url }}" class="btn btn-outline-primary btn-sm">View Posts</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <h5 class="text-center text-muted my-5">
+      {% if query %}
+        No categories found for "<strong>{{ query }}</strong>".
+      {% else %}
+        No categories available yet.
+      {% endif %}
+    </h5>
+  {% endif %}
+</div>
+{% endblock %}

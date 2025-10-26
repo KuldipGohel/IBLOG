@@ -1,0 +1,67 @@
+<footer class="bg-dark text-white mt-5 pt-4 pb-3">
+  <div class="container-fluid footer-container">
+    <div class="row gx-5">
+
+      <!-- About -->
+      <div class="col-md-4 mb-3">
+        <h4 class="fw-bold text-uppercase">IBLOGS</h4>
+        <p class="text-light small mb-0">
+          A platform to share ideas, stories, and knowledge with the world.
+          Explore categories, read amazing posts, or start writing your own.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 mb-3">
+        <h5 class="fw-semibold mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'home' %}" class="text-white text-decoration-none d-block py-1">Home</a></li>
+          <li><a href="{% url 'about' %}" class="text-white text-decoration-none d-block py-1">About</a></li>
+          <li><a href="{% url 'contact' %}" class="text-white text-decoration-none d-block py-1">Contact</a></li>
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'create_post' %}" class="text-white text-decoration-none d-block py-1">Create Post</a></li>
+            <li><a href="{% url 'profile' %}" class="text-white text-decoration-none d-block py-1">My Profile</a></li>
+          {% else %}
+            <li><a href="{% url 'login' %}" class="text-white text-decoration-none d-block py-1">Login</a></li>
+            <li><a href="{% url 'signup' %}" class="text-white text-decoration-none d-block py-1">Signup</a></li>
+          {% endif %}
+          <li><a href="/admin" class="text-white text-decoration-none d-block py-1">Admin</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-4 mb-3">
+        <h5 class="fw-semibold mb-3">Categories</h5>
+        <ul class="list-unstyled">
+          {% for cat in cats|slice:":5" %}
+            <li><a href="/category/{{ cat.url }}" class="text-white text-decoration-none d-block py-1">{{ cat.title }}</a></li>
+          {% empty %}
+            <li><span class="text-muted small">No categories yet</span></li>
+          {% endfor %}
+        </ul>
+        {% if cats|length > 4 %}
+          <a href="{% url 'all_categories' %}" class="text-primary small text-decoration-none">View All →</a>
+        {% endif %}
+      </div>
+
+    </div>
+
+    <hr class="border-secondary">
+
+    <div class="text-center small">
+      © {{ now|date:"Y" }} <strong>IBLOGS</strong> — All Rights Reserved |
+      Made with ❤️ using Django & Bootstrap
+    </div>
+  </div>
+</footer>
+
+<style>
+  html, body {
+    overflow-x: hidden !important;
+  }
+
+  footer .footer-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+</style>

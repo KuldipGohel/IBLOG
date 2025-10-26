@@ -1,0 +1,13 @@
+__pycache__/
+db.sqlite3
+local_settings.py
+static/
+staticfiles/
+media/
+**/migrations/
+!**/migrations/__init__.py
+.env
+.idea/
+
+
+

@@ -1,0 +1,9 @@
+from django.apps import AppConfig
+
+
+class MainblogConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'mainblog'
+
+    def ready(self):
+        import mainblog.signals  

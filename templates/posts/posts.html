@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %} POST {% endblock %}
+
+{% block content %}
+
+<div class="mt-4 ms-4 me-4">
+
+    <div class="row">
+        <div class="col-md-10">
+
+            <h2>{{ post.title }}</h2>
+
+            <p class="text-muted">{{ post.cat.title }}</p>
+
+            <img src="/media/{{ post.image }}" class="img-fluid my-3 rounded" alt="Post Image">
+
+            <p>{{ post.content|safe }}</p>
+
+        </div>
+
+        <div class="col-12 col-md-2">
+
+            <br>
+
+            <h2 class="mb-3 text-center">Explore More</h2>
+    {% for cat in cats %}
+
+
+    <div class="card mb-3" style="margin-left:10px;">
+        <div class="card-img-top">
+            <img src="/media/{{cat.image}}" class="img-fluid" alt="{{cat.title}}">
+        </div>
+        <div class="card-body text-center">
+            <b>{{cat.title}}</b>
+            <p class="text-truncate">{{cat.description}}</p>
+            <div class="mt-2">
+                <a href="/category/{{cat.url}}" class="btn btn-primary">VIEW</a>
+            </div>
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="mt-5 mb-5">
+  <div class="card shadow-lg border-0 p-5 col-10 mx-auto">
+    <h2 class="text-center fw-bold text-primary mb-4">Create a New Post</h2>
+
+    <form method="POST" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {{ form.media }}
+
+      <!-- Django Messages -->
+      {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show mt-2 msg-alert" role="alert">
+          <strong>{{ message }}</strong>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+      {% endif %}
+
+      {% if form.non_field_errors %}
+      <div class="alert alert-danger fade show msg-alert">
+        {{ form.non_field_errors }}
+      </div>
+      {% endif %}
+
+      <!-- Post Title -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold fs-6 text-dark">Post Title :</label>
+        {{ form.title }}
+        {{ form.title.errors }}
+      </div>
+
+      <!-- Category -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold fs-6 text-dark">Category :</label>
+        {{ form.cat }}
+        <div class="form-text text-muted">Select an existing category that matches your post.</div>
+      </div>
+
+      <!-- Suggested Category -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold fs-6 text-dark">Suggest a New Category (optional) :</label>
+        {{ form.suggested_category }}
+        <div class="form-text text-muted">If none of the categories fit, suggest one here.</div>
+      </div>
+
+      <!-- Content -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold fs-6 text-dark">Content :</label>
+        <div class="tinymce-container">
+          {{ form.content }}
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold fs-6 text-dark">Upload Image :</label>
+        {{ form.image }}
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2">Submit for Approval</button>
+
+      <div id="deny-message" class="alert alert-warning text-center mt-3 d-none">
+        Post submission canceled.
+      </div>
+    </form>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const alerts = document.querySelectorAll('.msg-alert');
+
+    alerts.forEach(alert => {
+      setTimeout(() => {
+        alert.classList.add('fade-out');
+
+        setTimeout(() => {
+          const bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
+          bsAlert.close();
+        }, 600); 
+      }, 5000); 
+    });
+  });
+</script>
+
+<style>
+  .tinymce-container iframe {
+    width: 100% !important;
+    min-height: 350px;
+  }
+
+  .card {
+    border-radius: 16px;
+  }
+
+  form label {
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100% !important;
+  }
+
+  /* fade-out for alerts */
+  .fade-out {
+    opacity: 0;
+    transition: opacity 0.6s ease-out;
+  }
+</style>
+
+{% endblock %}

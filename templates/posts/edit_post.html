@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5 mb-5">
+  <div class="card shadow-lg border-0 p-5 col-10 mx-auto">
+    <h2 class="text-center fw-bold text-primary mb-4">Edit Post</h2>
+
+    <form method="POST" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {{ form.media }}
+
+      {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show mt-2" role="alert">
+          <strong>{{ message }}</strong>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+      {% endif %}
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold fs-6 text-dark">Post Title :</label>
+        {{ form.title }}
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold fs-6 text-dark">Category :</label>
+        {{ form.cat }}
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold fs-6 text-dark">Content :</label>
+        <div class="tinymce-container">
+          {{ form.content }}
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold fs-6 text-dark">Upload Image :</label>
+        {{ form.image }}
+        {% if post.image %}
+        <div class="mt-2">
+          <img src="/media/{{ post.image }}" alt="Current Image" class="img-thumbnail" width="150">
+        </div>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-success w-100 py-2">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
